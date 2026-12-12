@@ -86,6 +86,10 @@ img {
 }
 
 /* NAV LINKS (DESKTOP) */
+.nav-links a.active {
+  color: var(--gold);
+}
+
 .nav-links {
   display: flex;
   align-items: center;

@@ -40,6 +40,10 @@ body{
 }
 
 /* ================= NAVBAR ================= */
+.nav-links a.active {
+  color: var(--gold);
+}
+
 .navbar {
   position: sticky;
   top: 0;
@@ -125,13 +129,20 @@ body{
   transform: rotate(-45deg) translate(5px, -5px);
 }
 
+/* Desktop active link */
+.nav-links a.active {
+  color: var(--gold);
+}
+
 /* MOBILE NAV */
 @media (max-width: 900px) {
-    .navbar {
-        backdrop-filter: none;
-    }
+  .navbar {
+    backdrop-filter: none;
+  }
+
   .nav-toggle {
     display: flex;
+    z-index: 10001;
   }
 
   .nav-cta {
@@ -139,22 +150,26 @@ body{
   }
 
   .nav-links {
-    position: absolute;
-    top: 100%;
+    position: fixed;
+    top: 80px;
     left: 0;
     width: 100%;
-    background: rgba(0,0,0,0.96);
-    backdrop-filter: blur(12px);
+    height: calc(100vh - 80px);
+    background: rgba(11, 11, 11, 0.98);
+    backdrop-filter: blur(16px);
     z-index: 999;
     flex-direction: column;
-    align-items: center;
-    gap: 22px;
-    padding: 30px 0;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 40px 32px 32px;
+    overflow-y: auto;
 
     opacity: 0;
     pointer-events: none;
-    transform: translateY(-10px);
-    transition: all 0.35s ease;
+    transform: translateY(-12px);
+    transition: opacity 0.4s cubic-bezier(.22,1,.36,1),
+                transform 0.45s cubic-bezier(.22,1,.36,1);
   }
 
   .nav-links.active {
@@ -164,14 +179,46 @@ body{
   }
 
   .nav-links a {
-    font-size: 16px;
+    font-size: 20px;
+    font-weight: 500;
+    padding: 18px 0;
+    width: 100%;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    color: #fff;
+  }
+
+  .nav-links a.active {
+    color: var(--gold);
+  }
+
+  .nav-links a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 12px;
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
   }
 
   .mobile-cta {
-    display: inline-flex;
-    width: calc(100% - 60px);
-    justify-content: center;
-    margin-top: 10px;
+    display: flex;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 32px;
+  }
+
+  .mobile-cta .btn-primary {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  body.menu-open {
+    overflow: hidden;
   }
 }
 
@@ -896,32 +943,27 @@ body.loading {
 
 <!-- ================= HEADER / NAVBAR ================= -->
     <header class="navbar">
-  <!-- LOGO -->
   <div class="logo">
     <img src="assets/image.png" alt="Amodoch Logistics company logo">
   </div>
 
-  <!-- HAMBURGER -->
   <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
     <span></span>
     <span></span>
     <span></span>
   </button>
 
-  <!-- NAV LINKS -->
   <nav class="nav-links">
     <a href="/index.html">Home</a>
     <a href="services/services.html">Services</a>
-    <a href="/about.html" style="color: var(--gold);">About</a>
+    <a href="/about.html" class="active">About</a>
     <a href="/contacts/contact.html">Contact</a>
 
-    <!-- MOBILE CTA -->
     <div class="mobile-cta">
       <a href="/contacts/contact.html" class="btn-primary">Book now</a>
     </div>
   </nav>
 
-  <!-- DESKTOP CTA -->
   <div class="nav-cta">
     <a href="/contacts/contact.html" class="btn-primary">Book now</a>
   </div>
